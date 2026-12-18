@@ -13,8 +13,14 @@ struct TestResults: Equatable {
         /// "File.swift:12"; nil for a crash.
         let location: String?
         let message: String
-        /// The devices and test plan configurations it happened on, when there were several.
-        var runs: [String]
+        var runs: [Run]
+    }
+
+    /// Where an issue happened, and how often: a loop or a repetition can repeat it.
+    struct Run: Equatable {
+        /// The device and test plan configuration; nil when there was only one.
+        let name: String?
+        var count = 1
     }
 
     private(set) var passed = 0
@@ -103,7 +109,7 @@ struct TestResults: Equatable {
         }
     }
 
-    /// Add one failure message, merged with the same one from another device or repetition.
+    /// Add one failure message, counting it with the same one from earlier.
     private mutating func add(_ message: Node, to test: String, run: [String]) {
         let index = failures.firstIndex { $0.name == test } ?? failures.endIndex
         if index == failures.endIndex {
@@ -113,14 +119,33 @@ struct TestResults: Equatable {
         let location = message.sourceLocation.map {
             "\(($0.filePath as NSString).lastPathComponent):\($0.lineNumber)"
         }
-        let runs = run.isEmpty ? [] : [run.joined(separator: ", ")]
+        let runName = run.isEmpty ? nil : run.joined(separator: ", ")
         if let same = failures[index].issues.firstIndex(where: {
             $0.location == location && $0.message == message.name
         }) {
-            failures[index].issues[same].runs += runs.filter { !failures[index].issues[same].runs.contains($0) }
+            failures[index].issues[same].addRun(named: runName)
         } else {
-            failures[index].issues.append(Issue(location: location, message: message.name, runs: runs))
+            failures[index].issues.append(Issue(location: location, message: message.name, runs: [Run(name: runName)]))
         }
+    }
+}
+
+private extension TestResults.Issue {
+    mutating func addRun(named name: String?) {
+        if let index = runs.firstIndex(where: { $0.name == name }) {
+            runs[index].count += 1
+        } else {
+            runs.append(TestResults.Run(name: name))
+        }
+    }
+
+    /// "on iPad (2 times) and iPhone", or "(2 times)" with one device; empty for a single failure there.
+    var runsText: String {
+        let texts = runs.map { run in
+            [run.name, run.count > 1 ? "(\(run.count) times)" : nil].compactMap(\.self).joined(separator: " ")
+        }
+        let isNamed = runs.contains { $0.name != nil }
+        return (isNamed ? "on " : "") + texts.joined(separator: " and ")
     }
 }
 
@@ -156,8 +181,7 @@ extension TestResults {
     }
 
     private static func lines(of issue: Issue) -> [String] {
-        let runs = issue.runs.isEmpty ? nil : "on " + issue.runs.joined(separator: " and ")
-        let place = [issue.location, runs].compactMap(\.self).joined(separator: " ")
+        let place = [issue.location ?? "", issue.runsText].filter { !$0.isEmpty }.joined(separator: " ")
         let message = issue.message.split(separator: "\n", omittingEmptySubsequences: false)
         let first = (place.isEmpty ? "" : place + ": ") + (message.first ?? "")
         return ["  " + first] + message.dropFirst().map { "    " + $0 }

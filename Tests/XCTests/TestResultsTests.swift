@@ -83,6 +83,35 @@ struct TestResultsTests {
         #expect(results.failureLines == ["DemoTests/ok()", message, "DemoTests/crash()", message])
     }
 
+    @Test("the same failure repeated in a run is listed once, with how often it happened")
+    func repeatedFailure() throws {
+        func message(_ text: String) -> String {
+            let location = #"{"filePath": "/work/T.swift", "lineNumber": 3}"#
+            return #"{"nodeType": "Failure Message", "name": "\#(text)", "sourceLocation": \#(location)}"#
+        }
+        func failed(_ type: String, _ name: String, _ children: [String]) -> String {
+            let list = children.joined(separator: ",")
+            return #"{"nodeType": "\#(type)", "name": "\#(name)", "result": "Failed", "children": [\#(list)]}"#
+        }
+        let same = message("same")
+
+        let oneDevice = failed("Test Case", "t()", [same, same, message("other"), same])
+        #expect(try results(testCases: [oneDevice]).failureLines == [
+            "AppTests/t()",
+            "  T.swift:3 (3 times): same",
+            "  T.swift:3: other"
+        ])
+
+        let twoDevices = failed("Test Case", "t()", [
+            failed("Device", "iPad", [same, same]),
+            failed("Device", "iPhone", [same])
+        ])
+        #expect(try results(testCases: [twoDevices]).failureLines == [
+            "AppTests/t()",
+            "  T.swift:3 on iPad (2 times) and iPhone: same"
+        ])
+    }
+
     @Test("a failed test without a message is still listed")
     func failureWithoutMessage() throws {
         #expect(try results(testCases: [testCase("Failed")]).failureLines == ["AppTests/t()"])

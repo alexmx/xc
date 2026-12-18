@@ -49,7 +49,7 @@ On failure, re-run with `--verbose` or `--raw` before changing anything. For a t
 
 ## Test results
 
-`test` / `test-without-building` (not `run:` scripts) end with `✓ 1,556 passed, 2 skipped`, or `✗` with the counts, then each failed test as `Target/Suite/test()` with `File.swift:line: message` under it, and the path of the result bundle.
+`test` / `test-without-building` (not `run:` scripts) end with `✓ 1,556 passed, 2 skipped`, or `✗` with the counts, then each failed test as `Target/Suite/test()` with `File.swift:line: message` under it (`(3 times)` if it repeated), and the path of the result bundle.
 
 - Re-run one test by its printed name: `xc test -- '-only-testing:AppTests/CartTests/total()'`. Leave out the `"display name"` and `with <argument>` that may follow it.
 - `No tests ran` (exit 1) = the filter matched nothing. Swift Testing names need `()` or their labels: `adds(a:b:)`.

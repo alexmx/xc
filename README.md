@@ -224,7 +224,7 @@ Results: /var/folders/…/xc-test-….xcresult
 Error: xcodebuild exited with code 65.
 ```
 
-A test counts once, however many destinations it ran on; a failure names its devices when there were several.
+A test counts once, however many destinations it ran on; a failure names its devices when there were several. The same failure repeated, say in a loop, is listed once with `(3 times)`.
 
 **A run without any tests fails.** xcodebuild reports success when `-only-testing` matches nothing; xc exits 1 with `No tests ran`. Swift Testing names need their parentheses and argument labels, as the failure list prints them:
 
