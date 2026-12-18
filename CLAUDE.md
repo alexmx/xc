@@ -15,9 +15,9 @@ A Swift CLI (SwiftPM, Swift 6.2, macOS 15+) that runs `xcodebuild` and project t
 
 ## Layout
 
-- `Sources/XC/Commands`: one file per subcommand; `RunCommand+Steps.swift` runs `steps:` commands.
+- `Sources/XC/Commands`: one file per subcommand; `RunCommand+Steps.swift` runs `steps:` commands and `RunCommand+Tests.swift` reports test results.
 - `Sources/XC/Config`: `xc.yaml` models and loading (`${VAR}` expansion, `XC_ROOT`, members, global config).
-- `Sources/XC/Core`: `CommandResolver` turns a command into a script, xcodebuild invocation or steps; `CommandRunner` and `ShellRunner` run them; `XcodeQueries` reads simctl and `xcodebuild -list`.
+- `Sources/XC/Core`: `CommandResolver` turns a command into a script, xcodebuild invocation or steps; `CommandRunner` and `ShellRunner` run them; `ResultBundle` and `TestResults` read what a test run left in its result bundle; `XcodeQueries` reads simctl and `xcodebuild -list`.
 - `Tests/XCTests`: Swift Testing. `RunCommandRunTests` drives `xc run` end to end through ArgumentParser against temporary projects.
 
 ## Conventions
