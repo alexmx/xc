@@ -88,27 +88,20 @@ struct ResultBundleTests {
 
     // MARK: - Reporting
 
-    @Test("a run whose results can't be read keeps xcodebuild's result, and its bundle")
-    func unreadable() async throws {
+    @Test("results that can't be read don't fail the run, and the bundle stays", arguments: [nil, 65])
+    func unreadable(failureCode: Int32?) async throws {
         try await withRoot {
             let arguments = ["xcodebuild", "test", "-resultBundlePath", "broken.xcresult"]
             let bundle = try #require(ResultBundle(for: arguments, in: root))
-            let command = try #require(try RunCommand.parseAsRoot([]) as? RunCommand)
-
-            try await command.reportTests(in: bundle) { try createFolder(bundle.path) }
+            try createFolder(bundle.path)
+            try await RunCommand.reportTests(in: bundle, failureCode: failureCode)
             #expect(bundle.exists)
-
-            let error = await #expect(throws: XCError.self) {
-                try await command.reportTests(in: bundle) { throw XCError.buildFailed(65) }
-            }
-            #expect(error?.errorDescription == XCError.buildFailed(65).errorDescription)
         }
     }
 
     @Test("a successful run that wrote no bundle, such as a query, passes")
     func noBundle() async throws {
         let bundle = try #require(ResultBundle(for: ["xcodebuild", "test", "-showdestinations"], in: root))
-        let command = try #require(try RunCommand.parseAsRoot([]) as? RunCommand)
-        try await command.reportTests(in: bundle) {}
+        try await RunCommand.reportTests(in: bundle, failureCode: nil)
     }
 }

@@ -13,16 +13,6 @@ struct RunnerTests {
         try await body(tempDir)
     }
 
-    /// The XCError `body` throws, described, or nil if it doesn't throw one.
-    private func failure(_ body: () async throws -> Void) async -> String? {
-        do {
-            try await body()
-            return nil
-        } catch {
-            return (error as? XCError)?.errorDescription
-        }
-    }
-
     @Test("a failing script returns its exit code, a passing one nil")
     func shellExitCode() async throws {
         #expect(try await ShellRunner.run("exit 3") == 3)
@@ -46,35 +36,30 @@ struct RunnerTests {
     func formatterPipe() async throws {
         try await withTempDirectory { dir in
             let out = dir + "/formatted.txt"
-            let message = await failure {
-                try await CommandRunner.exec(
-                    args: ["sh", "-c", "echo out; echo err >&2; exit 4"],
-                    formatter: "cat > '\(out)'"
-                )
-            }
-            #expect(message == XCError.buildFailed(4).errorDescription)
+            let code = try await CommandRunner.exec(
+                args: ["sh", "-c", "echo out; echo err >&2; exit 4"],
+                formatter: "cat > '\(out)'"
+            )
+            #expect(code == 4)
             let formatted = try String(contentsOfFile: out, encoding: .utf8)
             #expect(formatted == "out\nerr\n")
         }
     }
 
-    @Test("a successful build through the formatter doesn't throw")
+    @Test("a successful build through the formatter has no failure code")
     func formatterSuccess() async throws {
-        try await CommandRunner.exec(args: ["sh", "-c", "exit 0"], formatter: "cat > /dev/null")
+        #expect(try await CommandRunner.exec(args: ["sh", "-c", "exit 0"], formatter: "cat > /dev/null") == nil)
     }
 
     @Test("raw output reports the build's exit code")
-    func rawExitCode() async {
-        let message = await failure {
-            try await CommandRunner.exec(args: ["sh", "-c", "exit 2"], formatter: nil)
-        }
-        #expect(message == XCError.buildFailed(2).errorDescription)
+    func rawExitCode() async throws {
+        #expect(try await CommandRunner.exec(args: ["sh", "-c", "exit 2"], formatter: nil) == 2)
     }
 
     @Test("xcodebuild runs in the working directory with the given environment")
     func execEnvironmentAndDirectory() async throws {
         try await withTempDirectory { dir in
-            try await CommandRunner.exec(
+            _ = try await CommandRunner.exec(
                 args: ["sh", "-c", "printf '%s' \"$XC_ROOT\" > root.txt"],
                 formatter: nil,
                 workingDirectory: dir,

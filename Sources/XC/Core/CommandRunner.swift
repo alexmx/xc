@@ -5,12 +5,13 @@ import System
 enum CommandRunner {
     /// Execute xcodebuild, piping its output through `formatter` (a shell command such as
     /// "xcbeautify --quiet") when one is given. See `formatterCommand(for:)`.
+    /// Returns the failure code (exit code, or signal number), or nil if it succeeded.
     static func exec(
         args: [String],
         formatter: String? = nil,
         workingDirectory: String? = nil,
         environment: [String: String]? = nil
-    ) async throws {
+    ) async throws -> Int32? {
         let xcrun = Executable.path("/usr/bin/xcrun")
         let arguments = Arguments(args)
         let env: Subprocess.Environment = environment.map { .exactly($0) } ?? .inherit
@@ -61,9 +62,7 @@ enum CommandRunner {
             ).terminationStatus
         }
 
-        if let code = status.failureCode {
-            throw XCError.buildFailed(code)
-        }
+        return status.failureCode
     }
 
     /// The command for a `settings.formatter` value, or nil for no formatting:

@@ -129,18 +129,17 @@ struct RunCommand: AsyncParsableCommand {
                 throw XCError.scriptFailed(ref.text, code)
             }
         case .xcodebuild(let arguments, let configuredFormatter):
-            let xcodebuild = {
-                try await CommandRunner.exec(
-                    args: arguments,
-                    formatter: Self.formatterCommand(raw: raw, configured: configuredFormatter),
-                    workingDirectory: projectRoot,
-                    environment: environment
-                )
-            }
+            let failureCode = try await CommandRunner.exec(
+                args: arguments,
+                formatter: Self.formatterCommand(raw: raw, configured: configuredFormatter),
+                workingDirectory: projectRoot,
+                environment: environment
+            )
             if let resultBundle {
-                try await reportTests(in: resultBundle, of: xcodebuild)
-            } else {
-                try await xcodebuild()
+                try await Self.reportTests(in: resultBundle, failureCode: failureCode)
+            }
+            if let failureCode {
+                throw XCError.buildFailed(failureCode)
             }
         case .steps(let steps):
             try await runSteps(steps, config: config)
