@@ -25,7 +25,7 @@ xc build:release
 
 xc does two jobs in one tool:
 
-**Tames xcodebuild.** Short `build:release` / `test:ci` variants instead of flag strings, `sim`/`mac` aliases instead of destination specs, and readable xcbeautify output by default.
+**Tames xcodebuild.** Short `build:release` / `test:ci` variants instead of flag strings, `sim`/`mac` aliases instead of destination specs, readable xcbeautify output by default, and [test runs that end with what failed and where](#test-results).
 
 **Runs your project tasks.** Wrap `swiftlint`, `swiftformat`, `tuist generate`, or any shell command as a first-class task, with the same variants, hooks, and `--dry-run` as a build. Chain tasks with [`steps:`](#steps) (say, a `gate` of lint, build and test) and get a per-step timing summary. `xc list` is a self-documenting menu of every command in the repo.
 
@@ -209,6 +209,33 @@ commands:
   analyze: {}
 ```
 
+### Test results
+
+`test` and `test-without-building` end with the number of tests that ran and, after a failure, every failed expectation with its file and line:
+
+```
+✗ 2 failed, 1,554 passed, 2 skipped
+AppTests/CartTests/total()
+  CartTests.swift:42: Expectation failed: cart.total == 30
+    cart.total → 20
+AppTests/parses(input:) with "1,5"
+  ParserTests.swift:18: Caught error: ParserError.separator
+Results: /var/folders/…/xc-test-….xcresult
+Error: xcodebuild exited with code 65.
+```
+
+A test counts once, however many destinations it ran on; a failure names its devices when there were several.
+
+**A run without any tests fails.** xcodebuild reports success when `-only-testing` matches nothing; xc exits 1 with `No tests ran`. Swift Testing names need their parentheses and argument labels, as the failure list prints them:
+
+```bash
+xc test -- '-only-testing:AppTests/CartTests/total()'
+```
+
+xc reads the results from a temporary result bundle, kept only when the run fails (`open` it in Xcode for logs and attachments). Set `result-bundle-path` to always keep it, at a path of your own; xcodebuild won't replace a bundle that's already there. Either way, the run isn't listed in Xcode's Report navigator.
+
+`run:` commands such as `swift test` print their own results.
+
 ### Swift packages
 
 A SwiftPM package has no `.xcodeproj`/`.xcworkspace`, so omit both `project` and `workspace` and xc drives the `Package.swift` in the current directory. Use `run: "swift build"` / `"swift test"` for the toolchain, or set `scheme:` + `destination:` to build the package with xcodebuild (for simulators or other platforms). See [`Examples/Package`](Examples/Package).
@@ -298,7 +325,7 @@ settings:
 | `destination` | string or list | Destination name(s) or raw string(s) |
 | `xcconfig` | string | Path to `.xcconfig` file |
 | `test-plan` | string | Test plan (test commands only) |
-| `result-bundle-path` | string | Result bundle path (test commands only) |
+| `result-bundle-path` | string | Where to keep the [result bundle](#test-results) (test commands only); must not exist yet |
 | `derived-data-path` | string | Custom derived data path |
 | `archive-path` | string | Archive path (archive command only) |
 | `extra-args` | list | Additional xcodebuild arguments |

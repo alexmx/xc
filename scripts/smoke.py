@@ -1,7 +1,7 @@
 """Smoke test for the xc CLI: runs a built xc against this repo, its examples and
 temporary fixtures, checking exit codes and output. Run it with `xc smoke`, which builds
 the release binary first; `xc smoke -- <group>` runs one group (cli, dogfood, package,
-app, macapp, monorepo, edge, init, steps, signals).
+app, macapp, monorepo, edge, init, steps, tests, signals).
 
 Needs the examples' tools (tuist, swiftlint, xcbeautify), an iPhone simulator, and the
 "iPad Pro 13-inch (M5)" simulator that Examples/App's test destinations name. Fixtures
@@ -301,6 +301,57 @@ case("steps", "hooks wrap the chain", ["wrapped"], steps, has=["→ Running pre-
 case("steps", "steps mixed with run: rejected", ["gate"], mixed, code=1, has=["Command 'gate' combines 'steps' with run."])
 case("steps", "list shows steps", ["list"], steps, has=["steps: a, bad, b"])
 case("steps", "fan-out runs steps per target", ["gate", "--all", "--dry-run"], os.path.join(REPO), code=0, has=["==> root", "==> lint"])
+
+# --- test results ---------------------------------------------------------------
+tests = fixture("tests", {
+    "xc.yaml": f"""commands:
+  test:
+    scheme: Demo
+    destination: "platform=macOS"
+    derived-data-path: "{os.path.join(WORK, 'TestsDD')}"
+    variants:
+      kept: {{ result-bundle-path: out.xcresult }}
+      broken: {{ extra-args: ["SWIFT_ACTIVE_COMPILATION_CONDITIONS=BROKEN"] }}
+""",
+    "Package.swift": """// swift-tools-version: 6.2
+import PackageDescription
+let package = Package(
+    name: "Demo",
+    platforms: [.macOS(.v15)],
+    products: [.library(name: "Demo", targets: ["Demo"])],
+    targets: [.target(name: "Demo"), .testTarget(name: "DemoTests", dependencies: ["Demo"])]
+)
+""",
+    "Sources/Demo/Demo.swift": "public let answer = 42\n",
+    "Tests/DemoTests/DemoTests.swift": """import Testing
+
+@Test func passes() {}
+@Test(.disabled("later")) func skipped() {}
+@Test(arguments: [1, 2]) func fails(n: Int) {
+    #expect(n == 1)
+    #expect(n < 2, "too big")
+}
+#if BROKEN
+let broken: Int = "text"
+#endif
+""",
+})
+only = "-only-testing:DemoTests/"
+summary = ["✓", "✗", "No tests ran", "warning: couldn't read"]
+case("tests", "passing run ends with counts", ["test", "--", only + "passes()", only + "skipped()"], tests,
+     has=["\n✓ 1 passed, 1 skipped\n"], lacks=["✗"])
+case("tests", "failures name test, argument, file and line", ["test"], tests, code=1,
+     has=["\n✗ 1 failed, 1 passed, 1 skipped\nDemoTests/fails(n:) with 2\n  DemoTests.swift:6: Expectation failed: n == 1",
+          "  DemoTests.swift:7: Expectation failed: n < 2", "too big", "\nResults: /", "Error: xcodebuild exited with code 65."])
+case("tests", "a filter that matches nothing fails", ["test", "--", only + "passes"], tests, code=1,
+     has=["Error: No tests ran. Check -only-testing:"], lacks=["✓", "✗"])
+case("tests", "build failure has no summary", ["test:broken"], tests, code=1,
+     has=["cannot convert value", "Error: xcodebuild exited with code 65."], lacks=summary)
+case("tests", "own bundle path", ["test:kept", "--", only + "passes()"], tests, has=["\n✓ 1 passed\n"])
+case("tests", "an old bundle isn't reported again", ["test:kept", "--", only + "passes()"], tests, code=1,
+     has=["Existing file at -resultBundlePath", "Error: xcodebuild exited with code 64."], lacks=summary)
+case("tests", "-enumerate-tests passes", ["test", "--raw", "--", "-enumerate-tests"], tests, has=["Class passes()"], lacks=summary)
+case("tests", "--dry-run adds no bundle", ["test", "--dry-run"], tests, has=["xcodebuild test -scheme Demo"], lacks=["-resultBundlePath"])
 
 sigint_case()
 
