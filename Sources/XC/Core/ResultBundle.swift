@@ -17,7 +17,8 @@ struct ResultBundle {
 
         if let flag = arguments.lastIndex(of: "-resultBundlePath") {
             guard flag + 1 < arguments.count else { return nil }
-            let value = arguments[flag + 1]
+            // xcodebuild expands ~ itself, as no shell did.
+            let value = (arguments[flag + 1] as NSString).expandingTildeInPath
             self.path = value.hasPrefix("/") ? value : projectRoot + "/" + value
             self.isTemporary = false
             self.arguments = arguments

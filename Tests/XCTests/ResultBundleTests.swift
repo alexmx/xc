@@ -39,6 +39,14 @@ struct ResultBundleTests {
         #expect(bundle.arguments == arguments)
     }
 
+    @Test("a path starting with ~ is in the home folder, where xcodebuild writes it")
+    func givenInHome() throws {
+        let arguments = ["xcodebuild", "test", "-resultBundlePath", "~/out/tests.xcresult"]
+        let bundle = try #require(ResultBundle(for: arguments, in: root))
+        #expect(bundle.path == NSHomeDirectory() + "/out/tests.xcresult")
+        #expect(bundle.arguments == arguments)
+    }
+
     @Test("the path is found wherever the config or command line sets it")
     func givenInAnyPlace() throws {
         func path(_ command: CommandConfig, extraArgs: [String] = []) throws -> String? {
