@@ -110,7 +110,7 @@ enum CommandResolver {
             args += ["-derivedDataPath", derivedDataPath]
         }
 
-        if action == "test" || action == "test-without-building" {
+        if testActions.contains(action) {
             if let testPlan {
                 args += ["-testPlan", testPlan]
             }
@@ -129,6 +129,9 @@ enum CommandResolver {
         let formatter = config.project.settings?.formatter ?? config.global?.settings?.formatter
         return ResolvedCommand(action: .xcodebuild(arguments: args, formatter: formatter), hooks: hooks)
     }
+
+    /// The xcodebuild actions that run tests.
+    static let testActions: Set = ["test", "test-without-building"]
 
     /// The setting from the first layer that sets it.
     static func first<Value>(_ setting: KeyPath<CommandConfig, Value?>, in layers: [CommandConfig]) -> Value? {

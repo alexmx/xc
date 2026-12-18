@@ -3,10 +3,11 @@ import Subprocess
 import System
 
 /// Runs a command and collects its standard output, for the read-only queries
-/// (simctl, xcodebuild -list) that parse what a tool prints.
+/// (simctl, xcodebuild -list, xcresulttool) that parse what a tool prints.
 enum Capture {
-    /// Far above what simctl or xcodebuild print; a runaway tool fails instead of filling memory.
-    static let limit = 16 * 1024 * 1024
+    /// Far above what these tools print (xcresulttool: about 1 MB for 1,500 tests); a runaway
+    /// tool fails instead of filling memory.
+    static let limit = 128 * 1024 * 1024
 
     /// Standard output, or nil if the command can't launch, exits non-zero, or exceeds `limit`.
     /// Standard error is discarded.

@@ -1,0 +1,236 @@
+{
+ "devices": [
+  {
+   "architecture": "arm64",
+   "deviceId": "DEVICE-1",
+   "deviceName": "My Mac",
+   "modelName": "MacBook Pro",
+   "osBuildNumber": "26C62",
+   "osVersion": "27.3",
+   "platform": "macOS"
+  }
+ ],
+ "testNodes": [
+  {
+   "children": [
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "name": "Expectation failed: 1 == 2",
+         "nodeType": "Failure Message",
+         "sourceLocation": {
+          "filePath": "/work/Demo/Tests/DemoTests/t.swift",
+          "lineNumber": 4
+         }
+        },
+        {
+         "name": "Expectation failed: \"a\" == \"b\": custom note",
+         "nodeType": "Failure Message",
+         "sourceLocation": {
+          "filePath": "/work/Demo/Tests/DemoTests/t.swift",
+          "lineNumber": 4
+         }
+        }
+       ],
+       "duration": "0.00054s",
+       "durationInSeconds": 0.0005412101745605469,
+       "name": "two failures",
+       "nodeIdentifier": "two()",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/two()",
+       "nodeType": "Test Case",
+       "result": "Failed"
+      },
+      {
+       "children": [
+        {
+         "name": "t.swift:7: Expectation failed: Bool(false)\nfalse → ()",
+         "nodeType": "Expected Failure"
+        }
+       ],
+       "duration": "0.00028s",
+       "durationInSeconds": 0.00028395652770996094,
+       "name": "known()",
+       "nodeIdentifier": "known()",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/known()",
+       "nodeType": "Test Case",
+       "result": "Expected Failure"
+      },
+      {
+       "duration": "0.000016s",
+       "durationInSeconds": 1.5974044799804688e-05,
+       "name": "ok()",
+       "nodeIdentifier": "ok()",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/ok()",
+       "nodeType": "Test Case",
+       "result": "Passed"
+      },
+      {
+       "children": [
+        {
+         "name": "Test skipped: later",
+         "nodeType": "Skip Message"
+        }
+       ],
+       "name": "skipped()",
+       "nodeIdentifier": "skipped()",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/skipped()",
+       "nodeType": "Test Case",
+       "result": "Skipped"
+      },
+      {
+       "children": [
+        {
+         "duration": "0.00025s",
+         "durationInSeconds": 0.0002541542053222656,
+         "name": "1",
+         "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/param(n:)?args=6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+         "nodeType": "Arguments",
+         "result": "Passed"
+        },
+        {
+         "children": [
+          {
+           "name": "Expectation failed: n == 1\nn → 2",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/t.swift",
+            "lineNumber": 5
+           }
+          }
+         ],
+         "duration": "0.00027s",
+         "durationInSeconds": 0.0002741813659667969,
+         "name": "2",
+         "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/param(n:)?args=d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+         "nodeType": "Arguments",
+         "result": "Failed"
+        },
+        {
+         "children": [
+          {
+           "name": "Expectation failed: n == 1\nn → 3",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/t.swift",
+            "lineNumber": 5
+           }
+          }
+         ],
+         "duration": "0.00046s",
+         "durationInSeconds": 0.0004611015319824219,
+         "name": "3",
+         "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/param(n:)?args=4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce",
+         "nodeType": "Arguments",
+         "result": "Failed"
+        }
+       ],
+       "duration": "0.00033s",
+       "durationInSeconds": 0.00032981236775716144,
+       "name": "param(n:)",
+       "nodeIdentifier": "param(n:)",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/param(n:)",
+       "nodeType": "Test Case",
+       "result": "Failed"
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "name": "XCTAssertEqual failed: (\"1\") is not equal to (\"2\") - xct",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/t.swift",
+            "lineNumber": 10
+           }
+          },
+          {
+           "name": "XCTAssertTrue failed",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/t.swift",
+            "lineNumber": 10
+           }
+          }
+         ],
+         "duration": "0.44s",
+         "durationInSeconds": 0.4430699348449707,
+         "name": "testA()",
+         "nodeIdentifier": "X/testA()",
+         "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/X/testA",
+         "nodeType": "Test Case",
+         "result": "Failed"
+        }
+       ],
+       "name": "X",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/X",
+       "nodeType": "Test Suite",
+       "result": "Failed"
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "name": "Caught error: CancellationError()",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/t.swift",
+            "lineNumber": 9
+           }
+          }
+         ],
+         "duration": "0.00028s",
+         "durationInSeconds": 0.0002758502960205078,
+         "name": "thrown()",
+         "nodeIdentifier": "S/thrown()",
+         "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/S/thrown()",
+         "nodeType": "Test Case",
+         "result": "Failed"
+        },
+        {
+         "children": [
+          {
+           "name": "Expectation failed: Bool(false)\nfalse → ()",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/t.swift",
+            "lineNumber": 9
+           }
+          }
+         ],
+         "duration": "0.00014s",
+         "durationInSeconds": 0.00013589859008789062,
+         "name": "viaHelper()",
+         "nodeIdentifier": "S/viaHelper()",
+         "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/S/viaHelper()",
+         "nodeType": "Test Case",
+         "result": "Failed"
+        }
+       ],
+       "name": "S",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/S",
+       "nodeType": "Test Suite",
+       "result": "Failed"
+      }
+     ],
+     "name": "DemoTests",
+     "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests",
+     "nodeType": "Unit test bundle",
+     "result": "Failed"
+    }
+   ],
+   "name": "Demo-Package",
+   "nodeType": "Test Plan",
+   "result": "Failed"
+  }
+ ],
+ "testPlanConfigurations": [
+  {
+   "configurationId": "1",
+   "configurationName": "Test Scheme Action"
+  }
+ ]
+}

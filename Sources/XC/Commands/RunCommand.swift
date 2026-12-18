@@ -109,23 +109,39 @@ struct RunCommand: AsyncParsableCommand {
             try await runHook(preHook, label: "pre-\(ref.text)", config: config)
         }
 
-        if Self.isVerbose(flag: verbose, config: config), !resolved.action.isSteps {
-            print("$ \(Self.commandLine(resolved.action))")
+        // After the pre hook, which may delete the bundle of an earlier run.
+        var action = resolved.action
+        var resultBundle: ResultBundle?
+        if case .xcodebuild(let arguments, let formatter) = action,
+           let bundle = ResultBundle(for: arguments, in: projectRoot) {
+            resultBundle = bundle
+            action = .xcodebuild(arguments: bundle.arguments, formatter: formatter)
+        }
+
+        if Self.isVerbose(flag: verbose, config: config), !action.isSteps {
+            print("$ \(Self.commandLine(action))")
             fflush(stdout)
         }
 
-        switch resolved.action {
+        switch action {
         case .script(let script):
             if let code = try await ShellRunner.run(script, in: projectRoot, environment: environment) {
                 throw XCError.scriptFailed(ref.text, code)
             }
         case .xcodebuild(let arguments, let configuredFormatter):
-            try await CommandRunner.exec(
-                args: arguments,
-                formatter: Self.formatterCommand(raw: raw, configured: configuredFormatter),
-                workingDirectory: projectRoot,
-                environment: environment
-            )
+            let xcodebuild = {
+                try await CommandRunner.exec(
+                    args: arguments,
+                    formatter: Self.formatterCommand(raw: raw, configured: configuredFormatter),
+                    workingDirectory: projectRoot,
+                    environment: environment
+                )
+            }
+            if let resultBundle {
+                try await reportTests(in: resultBundle, of: xcodebuild)
+            } else {
+                try await xcodebuild()
+            }
         case .steps(let steps):
             try await runSteps(steps, config: config)
         }

@@ -1,0 +1,62 @@
+{
+ "devices": [
+  {
+   "architecture": "arm64",
+   "deviceId": "DEVICE-1",
+   "deviceName": "My Mac",
+   "modelName": "MacBook Pro",
+   "osBuildNumber": "26C62",
+   "osVersion": "27.3",
+   "platform": "macOS"
+  }
+ ],
+ "testNodes": [
+  {
+   "children": [
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "name": "Crash: xctest at specialized static Runner._applyScopingTraits(for:testCase:_:)",
+         "nodeType": "Failure Message"
+        }
+       ],
+       "name": "ok()",
+       "nodeIdentifier": "ok()",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/ok()",
+       "nodeType": "Test Case",
+       "result": "Failed"
+      },
+      {
+       "children": [
+        {
+         "name": "Crash: xctest at specialized static Runner._applyScopingTraits(for:testCase:_:)",
+         "nodeType": "Failure Message"
+        }
+       ],
+       "name": "crash()",
+       "nodeIdentifier": "crash()",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/crash()",
+       "nodeType": "Test Case",
+       "result": "Failed"
+      }
+     ],
+     "name": "DemoTests",
+     "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests",
+     "nodeType": "Unit test bundle",
+     "result": "Failed"
+    }
+   ],
+   "name": "Demo-Package",
+   "nodeType": "Test Plan",
+   "result": "Failed"
+  }
+ ],
+ "testPlanConfigurations": [
+  {
+   "configurationId": "1",
+   "configurationName": "Test Scheme Action"
+  }
+ ]
+}

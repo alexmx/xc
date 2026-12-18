@@ -1,0 +1,314 @@
+{
+ "devices": [
+  {
+   "architecture": "arm64",
+   "deviceId": "DEVICE-1",
+   "deviceName": "iPad Pro 13-inch (M5)",
+   "modelName": "iPad Pro 13-inch (M5)",
+   "osBuildNumber": "24B8117",
+   "osVersion": "27.2",
+   "platform": "iOS Simulator"
+  },
+  {
+   "architecture": "arm64",
+   "deviceId": "DEVICE-2",
+   "deviceName": "iPhone 17",
+   "modelName": "iPhone 17",
+   "osBuildNumber": "24B8117",
+   "osVersion": "27.2",
+   "platform": "iOS Simulator"
+  }
+ ],
+ "testNodes": [
+  {
+   "children": [
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "details": "iOS Simulator 27.2",
+         "duration": "0.000033s",
+         "durationInSeconds": 3.314018249511719e-05,
+         "name": "iPad Pro 13-inch (M5)",
+         "nodeIdentifier": "DEVICE-1",
+         "nodeType": "Device",
+         "result": "Passed"
+        },
+        {
+         "details": "iOS Simulator 27.2",
+         "duration": "0.000053s",
+         "durationInSeconds": 5.2928924560546875e-05,
+         "name": "iPhone 17",
+         "nodeIdentifier": "DEVICE-2",
+         "nodeType": "Device",
+         "result": "Passed"
+        }
+       ],
+       "duration": "0.000043s",
+       "durationInSeconds": 4.303455352783203e-05,
+       "name": "passes()",
+       "nodeIdentifier": "passes()",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/passes()",
+       "nodeType": "Test Case",
+       "result": "Passed"
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "name": "Expectation failed: 1 == 2",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/DemoTests.swift",
+            "lineNumber": 6
+           }
+          },
+          {
+           "name": "Expectation failed: \"a\" == \"b\": custom note",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/DemoTests.swift",
+            "lineNumber": 7
+           }
+          }
+         ],
+         "details": "iOS Simulator 27.2",
+         "duration": "0.57s",
+         "durationInSeconds": 0.568000078201294,
+         "name": "iPad Pro 13-inch (M5)",
+         "nodeIdentifier": "DEVICE-1",
+         "nodeType": "Device",
+         "result": "Failed"
+        },
+        {
+         "children": [
+          {
+           "name": "Expectation failed: 1 == 2",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/DemoTests.swift",
+            "lineNumber": 6
+           }
+          },
+          {
+           "name": "Expectation failed: \"a\" == \"b\": custom note",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/DemoTests.swift",
+            "lineNumber": 7
+           }
+          }
+         ],
+         "details": "iOS Simulator 27.2",
+         "duration": "1s",
+         "durationInSeconds": 1.815999984741211,
+         "name": "iPhone 17",
+         "nodeIdentifier": "DEVICE-2",
+         "nodeType": "Device",
+         "result": "Failed"
+        }
+       ],
+       "duration": "0.0073s",
+       "durationInSeconds": 0.0073386430740356445,
+       "name": "has two failures",
+       "nodeIdentifier": "twoFailures()",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/twoFailures()",
+       "nodeType": "Test Case",
+       "result": "Failed"
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "duration": "0.000044s",
+           "durationInSeconds": 4.410743713378906e-05,
+           "name": "1",
+           "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/parameterized(n:)?args=6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+           "nodeType": "Arguments",
+           "result": "Passed"
+          },
+          {
+           "children": [
+            {
+             "name": "Expectation failed: n == 1\nn → 2",
+             "nodeType": "Failure Message",
+             "sourceLocation": {
+              "filePath": "/work/Demo/Tests/DemoTests/DemoTests.swift",
+              "lineNumber": 11
+             }
+            }
+           ],
+           "duration": "0.00011s",
+           "durationInSeconds": 0.00011110305786132812,
+           "name": "2",
+           "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/parameterized(n:)?args=d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+           "nodeType": "Arguments",
+           "result": "Failed"
+          }
+         ],
+         "details": "iOS Simulator 27.2",
+         "name": "iPad Pro 13-inch (M5)",
+         "nodeIdentifier": "DEVICE-1",
+         "nodeType": "Device",
+         "result": "Failed"
+        },
+        {
+         "children": [
+          {
+           "duration": "0.00028s",
+           "durationInSeconds": 0.0002846717834472656,
+           "name": "1",
+           "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/parameterized(n:)?args=6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+           "nodeType": "Arguments",
+           "result": "Passed"
+          },
+          {
+           "children": [
+            {
+             "name": "Expectation failed: n == 1\nn → 2",
+             "nodeType": "Failure Message",
+             "sourceLocation": {
+              "filePath": "/work/Demo/Tests/DemoTests/DemoTests.swift",
+              "lineNumber": 11
+             }
+            }
+           ],
+           "duration": "0.00015s",
+           "durationInSeconds": 0.00015211105346679688,
+           "name": "2",
+           "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/parameterized(n:)?args=d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35",
+           "nodeType": "Arguments",
+           "result": "Failed"
+          }
+         ],
+         "details": "iOS Simulator 27.2",
+         "name": "iPhone 17",
+         "nodeIdentifier": "DEVICE-2",
+         "nodeType": "Device",
+         "result": "Failed"
+        }
+       ],
+       "duration": "0.00015s",
+       "durationInSeconds": 0.00014799833297729492,
+       "name": "parameterized(n:)",
+       "nodeIdentifier": "parameterized(n:)",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/parameterized(n:)",
+       "nodeType": "Test Case",
+       "result": "Failed"
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "name": "Expectation failed: ProcessInfo.processInfo.environment[\"SIMULATOR_DEVICE_NAME\"]?.contains(\"iPad\") != true\nProcessInfo.processInfo.environment[\"SIMULATOR_DEVICE_NAME\"]?.contains(\"iPad\") → true",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/DemoTests.swift",
+            "lineNumber": 15
+           }
+          }
+         ],
+         "details": "iOS Simulator 27.2",
+         "duration": "0.0047s",
+         "durationInSeconds": 0.004730939865112305,
+         "name": "iPad Pro 13-inch (M5)",
+         "nodeIdentifier": "DEVICE-1",
+         "nodeType": "Device",
+         "result": "Failed"
+        },
+        {
+         "details": "iOS Simulator 27.2",
+         "duration": "0.00024s",
+         "durationInSeconds": 0.00023674964904785156,
+         "name": "iPhone 17",
+         "nodeIdentifier": "DEVICE-2",
+         "nodeType": "Device",
+         "result": "Passed"
+        }
+       ],
+       "duration": "0.0025s",
+       "durationInSeconds": 0.002483844757080078,
+       "name": "onlyFailsOnPad()",
+       "nodeIdentifier": "onlyFailsOnPad()",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/onlyFailsOnPad()",
+       "nodeType": "Test Case",
+       "result": "Failed"
+      },
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "children": [
+            {
+             "children": [
+              {
+               "name": "Test skipped: later",
+               "nodeType": "Skip Message"
+              }
+             ],
+             "details": "iOS Simulator 27.2",
+             "duration": "0s",
+             "durationInSeconds": 0,
+             "name": "iPad Pro 13-inch (M5)",
+             "nodeIdentifier": "DEVICE-1",
+             "nodeType": "Device",
+             "result": "Skipped"
+            },
+            {
+             "children": [
+              {
+               "name": "Test skipped: later",
+               "nodeType": "Skip Message"
+              }
+             ],
+             "details": "iOS Simulator 27.2",
+             "duration": "0s",
+             "durationInSeconds": 0,
+             "name": "iPhone 17",
+             "nodeIdentifier": "DEVICE-2",
+             "nodeType": "Device",
+             "result": "Skipped"
+            }
+           ],
+           "name": "skipped()",
+           "nodeIdentifier": "Outer/Inner/skipped()",
+           "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/Outer/Inner/skipped()",
+           "nodeType": "Test Case",
+           "result": "Skipped"
+          }
+         ],
+         "name": "Inner",
+         "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/Outer/Inner",
+         "nodeType": "Test Suite",
+         "result": "Skipped"
+        }
+       ],
+       "name": "Outer",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/Outer",
+       "nodeType": "Test Suite",
+       "result": "Skipped"
+      }
+     ],
+     "name": "DemoTests",
+     "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests",
+     "nodeType": "Unit test bundle",
+     "result": "Failed"
+    }
+   ],
+   "name": "Demo-Package",
+   "nodeType": "Test Plan",
+   "result": "Failed"
+  }
+ ],
+ "testPlanConfigurations": [
+  {
+   "configurationId": "1",
+   "configurationName": "Test Scheme Action"
+  }
+ ]
+}

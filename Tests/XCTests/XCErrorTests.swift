@@ -72,6 +72,7 @@ struct XCErrorTests {
         .memberFailed("m", underlying: "why"),
         .fanOutFailed(["a"]),
         .buildFailed(1),
+        .noTestsRan(filtered: true),
         .hookFailed("pre", 2)
     ])
     func localizedDescriptionMatches(error: XCError) {

@@ -22,7 +22,8 @@ let package = Package(
         ),
         .testTarget(
             name: "XCTests",
-            dependencies: ["xc"]
+            dependencies: ["xc"],
+            resources: [.copy("Fixtures")]
         )
     ]
 )

@@ -10,6 +10,7 @@ enum XCError: LocalizedError {
     case memberFailed(String, underlying: String)
     case fanOutFailed([String])
     case buildFailed(Int32)
+    case noTestsRan(filtered: Bool)
     case hookFailed(String, Int32)
     case scriptFailed(String, Int32)
     case badStep(command: String, step: String, underlying: String)
@@ -43,6 +44,11 @@ enum XCError: LocalizedError {
             "Failed in \(names.count) member(s): \(names.sorted().joined(separator: ", "))."
         case .buildFailed(let code):
             "xcodebuild exited with code \(code)."
+        case .noTestsRan(filtered: false):
+            "No tests ran."
+        case .noTestsRan(filtered: true):
+            "No tests ran. Check -only-testing: Swift Testing names need their parentheses and argument labels, "
+                + "e.g. 'AppTests/loads()' or 'AppTests/adds(a:b:)'."
         case .scriptFailed(let name, let code):
             "Command '\(name)' exited with code \(code)."
         case .badStep(let command, let step, let underlying):

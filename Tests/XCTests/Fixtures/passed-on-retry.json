@@ -1,0 +1,76 @@
+{
+ "devices": [
+  {
+   "architecture": "arm64",
+   "deviceId": "DEVICE-1",
+   "deviceName": "My Mac",
+   "modelName": "MacBook Pro",
+   "osBuildNumber": "26C62",
+   "osVersion": "27.3",
+   "platform": "macOS"
+  }
+ ],
+ "testNodes": [
+  {
+   "children": [
+    {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "name": "Expectation failed: n > 1\nn → 1",
+           "nodeType": "Failure Message",
+           "sourceLocation": {
+            "filePath": "/work/Demo/Tests/DemoTests/t.swift",
+            "lineNumber": 14
+           }
+          }
+         ],
+         "duration": "0.00037s",
+         "durationInSeconds": 0.00036597251892089844,
+         "name": "First Run",
+         "nodeIdentifier": "1",
+         "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/flaky()?i=1",
+         "nodeType": "Repetition",
+         "result": "Failed"
+        },
+        {
+         "duration": "0.000022s",
+         "durationInSeconds": 2.193450927734375e-05,
+         "name": "Retry 1",
+         "nodeIdentifier": "2",
+         "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/flaky()?i=2",
+         "nodeType": "Repetition",
+         "result": "Passed"
+        }
+       ],
+       "details": "⚠️ Passed after 1 retry",
+       "duration": "0.00019s",
+       "durationInSeconds": 0.0001939535140991211,
+       "name": "flaky()",
+       "nodeIdentifier": "flaky()",
+       "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests/flaky()",
+       "nodeType": "Test Case",
+       "result": "Passed"
+      }
+     ],
+     "name": "DemoTests",
+     "nodeIdentifierURL": "test://com.apple.xcode/Demo/DemoTests",
+     "nodeType": "Unit test bundle",
+     "result": "Passed"
+    }
+   ],
+   "name": "Demo-Package",
+   "nodeType": "Test Plan",
+   "result": "Passed"
+  }
+ ],
+ "testPlanConfigurations": [
+  {
+   "configurationId": "1",
+   "configurationName": "Test Scheme Action"
+  }
+ ]
+}

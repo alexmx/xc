@@ -1,0 +1,26 @@
+{
+ "devices": [
+  {
+   "architecture": "arm64",
+   "deviceId": "DEVICE-1",
+   "deviceName": "My Mac",
+   "modelName": "MacBook Pro",
+   "osBuildNumber": "26C62",
+   "osVersion": "27.3",
+   "platform": "macOS"
+  }
+ ],
+ "testNodes": [
+  {
+   "name": "Demo-Package",
+   "nodeType": "Test Plan",
+   "result": "unknown"
+  }
+ ],
+ "testPlanConfigurations": [
+  {
+   "configurationId": "1",
+   "configurationName": "Test Scheme Action"
+  }
+ ]
+}
