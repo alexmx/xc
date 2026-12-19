@@ -23,7 +23,7 @@ struct ResultBundle {
             self.isTemporary = false
             self.arguments = arguments
         } else {
-            self.path = NSTemporaryDirectory() + "xc-test-\(UUID().uuidString).xcresult"
+            self.path = NSTemporaryDirectory() + Self.temporaryPrefix + UUID().uuidString + Self.temporarySuffix
             self.isTemporary = true
             self.arguments = arguments + ["-resultBundlePath", path]
         }
@@ -44,6 +44,37 @@ struct ResultBundle {
     func deleteIfTemporary() {
         if isTemporary {
             try? FileManager.default.removeItem(atPath: path)
+        }
+    }
+}
+
+// MARK: - Earlier temporary bundles
+
+extension ResultBundle {
+    private static let temporaryPrefix = "xc-test-"
+    private static let temporarySuffix = ".xcresult"
+
+    /// How many temporary bundles of failed runs stay, across all projects.
+    static let keptCount = 5
+    /// Newer bundles always stay: a test run in another terminal may still be writing one.
+    static let minimumAge: TimeInterval = 60 * 60
+
+    /// Delete the temporary bundles that failed runs left, except the newest. A failure to
+    /// delete is ignored, as it has nothing to do with the test run that is about to start.
+    static func deleteOldTemporaryBundles(in directory: String = NSTemporaryDirectory(), now: Date = Date()) {
+        let fileManager = FileManager.default
+        let names = (try? fileManager.contentsOfDirectory(atPath: directory)) ?? []
+        let bundles = names
+            .filter { $0.hasPrefix(temporaryPrefix) && $0.hasSuffix(temporarySuffix) }
+            .compactMap { name -> (path: String, modified: Date)? in
+                let path = (directory as NSString).appendingPathComponent(name)
+                let attributes = try? fileManager.attributesOfItem(atPath: path)
+                return (attributes?[.modificationDate] as? Date).map { (path, $0) }
+            }
+            .sorted { $0.modified > $1.modified }
+
+        for bundle in bundles.dropFirst(keptCount) where now.timeIntervalSince(bundle.modified) > minimumAge {
+            try? fileManager.removeItem(atPath: bundle.path)
         }
     }
 }

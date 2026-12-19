@@ -86,6 +86,55 @@ struct ResultBundleTests {
         }
     }
 
+    // MARK: - Earlier temporary bundles
+
+    /// Create `names` in `root`, each modified this many minutes ago, and return what a cleanup leaves.
+    private func remaining(after names: [(name: String, minutesAgo: Double)]) throws -> Set<String> {
+        let now = Date()
+        for (name, minutesAgo) in names {
+            try createFolder(root + "/" + name)
+            let modified = now.addingTimeInterval(-minutesAgo * 60)
+            try FileManager.default.setAttributes([.modificationDate: modified], ofItemAtPath: root + "/" + name)
+        }
+        ResultBundle.deleteOldTemporaryBundles(in: root, now: now)
+        return try Set(FileManager.default.contentsOfDirectory(atPath: root))
+    }
+
+    @Test("of the temporary bundles over an hour old, only the 5 newest stay")
+    func deletesOldBundles() async throws {
+        try await withRoot {
+            let old = (1...7).map { (name: "xc-test-\($0).xcresult", minutesAgo: 60 + Double($0)) }
+            let remaining = try remaining(after: old.shuffled())
+            #expect(remaining == Set(old.prefix(5).map(\.name)))
+        }
+    }
+
+    @Test("bundles from the last hour all stay, and count towards the 5")
+    func keepsRecentBundles() async throws {
+        try await withRoot {
+            let recent = (1...6).map { (name: "xc-test-\($0).xcresult", minutesAgo: Double($0)) }
+            let old = [(name: "xc-test-old.xcresult", minutesAgo: 61.0)]
+            let remaining = try remaining(after: old + recent)
+            #expect(remaining == Set(recent.map(\.name)))
+        }
+    }
+
+    @Test("files xc didn't name stay, however old")
+    func keepsOtherFiles() async throws {
+        try await withRoot {
+            let bundles = (1...5).map { (name: "xc-test-\($0).xcresult", minutesAgo: Double($0)) }
+            let others = ["mine.xcresult", "xc-test-folder", "ResultBundle_1.xcresult"]
+                .map { (name: $0, minutesAgo: 10000.0) }
+            let remaining = try remaining(after: bundles + others)
+            #expect(remaining == Set((bundles + others).map(\.name)))
+        }
+    }
+
+    @Test("a temporary folder that can't be read is ignored")
+    func missingFolder() {
+        ResultBundle.deleteOldTemporaryBundles(in: root + "/missing")
+    }
+
     // MARK: - Reporting
 
     @Test("results that can't be read don't fail the run, and the bundle stays", arguments: [nil, 65])

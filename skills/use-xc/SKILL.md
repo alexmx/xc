@@ -54,7 +54,7 @@ On failure, re-run with `--verbose` or `--raw` before changing anything. For a t
 - Re-run one test by its printed name: `xc test -- '-only-testing:AppTests/CartTests/total()'`. Leave out the `"display name"` and `with <argument>` that may follow it.
 - `No tests ran` (exit 1) = the filter matched nothing. Swift Testing names need `()` or their labels: `adds(a:b:)`.
 - No counts at all = it failed before testing; the build errors are above.
-- The bundle is temporary and deleted on success. `result-bundle-path` keeps it, but xcodebuild fails if that path already exists, so delete the old one first.
+- The bundle is temporary: deleted on success, and later cleared once it's over an hour old and not among the 5 newest. `result-bundle-path` keeps it, but xcodebuild fails if that path already exists, so delete the old one first.
 
 ## Subcommands
 

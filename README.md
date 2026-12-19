@@ -232,7 +232,7 @@ A test counts once, however many destinations it ran on; a failure names its dev
 xc test -- '-only-testing:AppTests/CartTests/total()'
 ```
 
-xc reads the results from a temporary result bundle, kept only when the run fails (`open` it in Xcode for logs and attachments). Set `result-bundle-path` to always keep it, at a path of your own; xcodebuild won't replace a bundle that's already there. Either way, the run isn't listed in Xcode's Report navigator.
+xc reads the results from a temporary result bundle, kept only when the run fails (`open` it in Xcode for logs and attachments). Each test run clears out the older ones: the 5 newest stay, and any from the last hour. Set `result-bundle-path` to always keep it, at a path of your own; xcodebuild won't replace a bundle that's already there. Either way, the run isn't listed in Xcode's Report navigator.
 
 `run:` commands such as `swift test` print their own results.
 

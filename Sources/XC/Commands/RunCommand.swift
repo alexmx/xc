@@ -114,6 +114,9 @@ struct RunCommand: AsyncParsableCommand {
         var resultBundle: ResultBundle?
         if case .xcodebuild(let arguments, let formatter) = action,
            let bundle = ResultBundle(for: arguments, in: projectRoot) {
+            if bundle.isTemporary {
+                ResultBundle.deleteOldTemporaryBundles()
+            }
             resultBundle = bundle
             action = .xcodebuild(arguments: bundle.arguments, formatter: formatter)
         }
